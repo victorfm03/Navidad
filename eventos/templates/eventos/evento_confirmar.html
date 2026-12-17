@@ -1,0 +1,20 @@
+{% extends 'eventos/base.html'%}
+
+{% block contenido %}
+
+<h1> Confirmar Eliminacion de Actividad</h1>
+
+ <form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <button
+        type="submit"
+        class="btn btn-danger"
+        formaction="{% url 'eliminar_evento' pk=evento.pk %}">
+        confirmar Eliminacion
+    </button>
+
+</form>
+
+{{mensaje}}
+
+{% endblock %}

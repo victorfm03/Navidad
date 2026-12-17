@@ -1,0 +1,59 @@
+{% extends 'eventos/base.html'%}
+{% load crispy_forms_tags %}
+{% block contenido %}
+
+<h1>{% if action == 'edit' %} Editar {% elif action == 'detail' %} Detalle {% else %} Nueva {% endif %} Actividad</h1>
+
+ <form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if action == 'detail' %}
+    <fieldset disabled>
+    {% endif %}
+
+    {% if action == 'edit' or action == 'detail' %}
+    <h2>Inscripciones</h2>
+
+    <a href="{% url 'inscripciones' pk=formulario.instance.pk %}">
+        Inscribirse
+    </a>
+
+    {% for inscripcion in inscripciones %}
+        <p>{{ inscripcion.nombre }} — {{ inscripcion.asistentes }} asistente(s)</p>
+    {% empty %}
+        <p>Aún no hay inscripciones para esta actividad.</p>
+    {% endfor %}
+
+    <h2>Ficha Actividad</h2>
+    <a href="{% url 'ficha_actividad' pk=formulario.instance.pk %}">
+        Vericha
+    </a>
+    {% if ficha_actividad %}
+        <p>{{ ficha_actividad.descripcion }}</p>
+        <p>Edad mínima: {{ ficha_actividad.edad_minima }}</p>
+    {% else %}
+        <p>Esta actividad todavía no tiene ficha.</p>
+    {% endif %}
+{% endif %}
+
+    {{ formulario|crispy }}
+    
+    {% if action == 'detail' %}
+
+    </fieldset>
+    
+    {% endif %}
+
+    {% if action == 'detail' %}
+    <a href="{% url 'editar_evento' pk=formulario.instance.pk %}" class="btn">editar actividad</a>
+    {% else %}
+    <button type="submit">{% if action == 'edit' %} Actualizar {% else %} Crear {% endif %} Actividad</button>
+    {% endif %}
+    {% if formulario.instance.pk %}
+    <a href="{% url 'eliminar_evento' pk=formulario.instance.pk %}" class="btn btn-danger">eliminar actividad</a>
+{% endif %}
+    <a href="{% url 'lista_eventos' %}" target="_blank" rel="noopener noreferrer">volver</a>
+</form>
+
+{{mensaje}}
+
+{% endblock %}

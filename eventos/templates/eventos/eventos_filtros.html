@@ -1,0 +1,39 @@
+{% extends 'eventos/base.html'%}
+
+{% block contenido %}
+
+<h1>Buscar Evento</h1>
+
+<form method="get">
+
+    <input type="date" name="fecha" 
+           placeholder="Fecha"
+           value="{{ fecha }}">
+
+    <input type="number" name="precio" 
+           placeholder="Precio"
+           value="{{ precio }}">
+
+    <select name="categoria" id="categoria">
+        <option value="">Categorias</option>
+        {% for valor, nombre in categorias %}
+        <option value="{{ valor }}">{{ nombre }}</option>
+        {% endfor %}
+    </select>
+    
+    <button type="submit">Buscar</button>
+
+</form>
+
+{% for actividad in actividades %}
+
+    <p>{{ actividad.nombre }}</p>
+
+{% empty %}
+
+    <p>No se han encontrado actividades.</p>
+
+{% endfor %}
+
+
+{% endblock %}

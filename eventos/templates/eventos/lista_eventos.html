@@ -1,0 +1,13 @@
+{% extends 'eventos/base.html' %}
+{% block contenido %}
+
+    <a href="{% url 'eventos_filtrados' %}">Filtrar</a>
+    <a href="{% url 'buscar_evento' %}">Buscar</a>
+    <h1>Lista de Eventos</h1>
+    <ul>
+        {% for actividad in eventos %}
+            <li><a href="{% url 'detalle' pk=actividad.pk %}">{{ actividad.nombre }}</a></li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'nuevoevento' %}" target="_blank" rel="noopener noreferrer">Nueva actividad</a>
+{% endblock %}
